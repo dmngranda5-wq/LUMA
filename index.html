@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="LUMA — descubre y comparte videos.">
+<title>LUMA — Watch what moves you</title>
+<style>
+:root{--bg:#f7f7f5;--surface:#fff;--ink:#171717;--muted:#777;--line:#e9e9e6;--accent:#171717;--soft:#efefec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh}.top{height:72px;position:sticky;top:0;z-index:5;background:#f7f7f5ee;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4.5%;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:750;letter-spacing:-1.8px;color:inherit;text-decoration:none}.mark{width:29px;height:29px;border-radius:10px;background:#171717;color:white;display:grid;place-items:center;font-size:17px;font-weight:700;letter-spacing:-1px}
+.search{display:flex;align-items:center;background:white;border:1px solid var(--line);border-radius:999px;padding:0 16px;width:min(440px,45vw);height:42px}.search input{border:0;outline:0;background:transparent;width:100%;padding:8px 5px}.search span{color:#888}
+.actions{display:flex;align-items:center;gap:10px}.pill{background:#171717;color:white;padding:11px 17px;border-radius:999px;font-weight:600}.iconbtn{background:transparent;color:#333;padding:10px;border-radius:50%}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1600px;margin:auto}.side{padding:26px 16px 30px 4.5%;border-right:1px solid var(--line);min-height:calc(100vh - 72px)}.navgroup{margin-bottom:28px}.navlabel{font-size:11px;color:#999;letter-spacing:1.5px;font-weight:700;padding:0 12px;margin-bottom:10px}.navitem{width:100%;display:flex;align-items:center;gap:13px;padding:12px;border-radius:12px;background:transparent;text-align:left;color:#555;font-weight:550}.navitem.active,.navitem:hover{background:#eaeae7;color:#171717}.navitem .ico{width:19px;text-align:center;font-size:17px}
+.main{padding:35px 4.5% 70px;min-width:0}.hero{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:20px}.eyebrow{font-size:11px;letter-spacing:2px;color:#888;font-weight:700}.hero h1{font-size:clamp(30px,4vw,46px);letter-spacing:-2px;line-height:1.05;margin:8px 0}.hero p{color:var(--muted);margin:8px 0 0}.upload{border:1px solid var(--line);background:white;border-radius:999px;padding:12px 17px;font-weight:650;white-space:nowrap}
+.categories{display:flex;gap:9px;overflow:auto;padding:3px 0 22px}.chip{white-space:nowrap;background:white;border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:#555}.chip.active{background:#171717;color:white;border-color:#171717}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}.video{min-width:0;cursor:pointer}.thumb{aspect-ratio:16/9;border-radius:15px;background:linear-gradient(135deg,#8d8d88,#444);position:relative;overflow:hidden;display:grid;place-items:center;color:#777}.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.thumb .play{position:absolute;bottom:12px;right:12px;background:#171717cc;color:white;border-radius:7px;padding:5px 8px;font-size:12px}.video-info{display:flex;gap:12px;padding-top:13px}.avatar{flex:0 0 37px;width:37px;height:37px;border-radius:50%;background:#e4e4df;display:grid;place-items:center;font-weight:700}.video h3{font-size:15px;line-height:1.3;margin:0 0 6px;letter-spacing:-.2px}.video p{font-size:12px;color:#888;margin:2px 0}.empty{grid-column:1/-1;text-align:center;padding:65px 15px;color:#888}.hidden{display:none!important}
+.page-title{font-size:32px;letter-spacing:-1.2px;margin:0 0 8px}.sub{color:#888;margin:0 0 26px}
+.player{width:min(900px,100%);aspect-ratio:16/9;background:#161616;border-radius:18px;display:grid;place-items:center;color:white;margin-bottom:20px;overflow:hidden}.player video{width:100%;height:100%;object-fit:contain}
+footer{border-top:1px solid var(--line);padding:24px 0;color:#999;font-size:12px;margin-top:55px}
+/* nuevas funciones (mismo estilo) */
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.empty .pill{margin-top:16px}.row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.upload.on{background:#171717;color:white}.upload.danger{color:#c0392b}
+.wtitle{font-size:26px;letter-spacing:-1px;margin:0 0 6px;max-width:900px}.desc{max-width:900px;background:var(--soft);border-radius:14px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}.sec{font-size:20px;letter-spacing:-.5px;margin:38px 0 16px}
+dialog{border:1px solid var(--line);border-radius:20px;background:white;color:var(--ink);padding:26px;width:min(480px,92vw)}dialog::backdrop{background:#0006}
+dialog h2{margin:0 0 6px;letter-spacing:-1px}dialog label.f{display:block;font-weight:600;font-size:13px;margin:14px 0 6px}
+dialog input[type=text],dialog select,dialog textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);font:inherit}dialog textarea{resize:vertical;min-height:70px}
+.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:26px 14px;color:#888;cursor:pointer;overflow-wrap:anywhere;margin-top:14px}.drop:hover,.drop.over{border-color:var(--ink);color:var(--ink)}
+.note{font-size:12px;color:#888;margin:12px 0 0}.btns{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.pill:disabled{opacity:.55;cursor:wait}
+#toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);background:#171717;color:white;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:180px minmax(0,1fr)}}
+@media(max-width:650px){.top{padding:0 16px;height:62px}.brand{font-size:22px}.search{width:auto;flex:1}.actions .pill{display:none}.layout{display:block}.side{position:fixed;z-index:6;bottom:0;left:0;right:0;min-height:0;height:64px;background:#fffffff2;backdrop-filter:blur(15px);border-right:0;border-top:1px solid var(--line);padding:5px 8px;display:flex;justify-content:space-around}.navgroup{display:contents}.navlabel{display:none}.navitem{width:auto;display:flex;flex-direction:column;gap:2px;padding:7px 10px;font-size:10px}.navitem .ico{font-size:17px}.main{padding:25px 16px 90px}.hero{align-items:start}.hero h1{font-size:34px}.upload{padding:10px 12px;font-size:12px}.grid{gap:23px 12px}.thumb{border-radius:11px}.video-info{gap:8px}.avatar{width:30px;height:30px;flex-basis:30px}.video h3{font-size:13px}.video p{font-size:11px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <a class="brand" href="#/home" aria-label="LUMA, inicio"><div class="mark">L</div>LUMA</a>
+  <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar videos, canales..." aria-label="Buscar"></label>
+  <div class="actions"><button class="iconbtn" id="bell" title="Notificaciones">♧</button><button class="pill" data-act="upload">＋ Crear</button></div>
+</header>
+<div class="layout">
+<aside class="side">
+  <div class="navgroup">
+    <div class="navlabel">DESCUBRIR</div>
+    <button class="navitem" data-page="home"><span class="ico">⌂</span>Inicio</button>
+    <button class="navitem" data-page="explore"><span class="ico">✧</span>Explorar</button>
+    <button class="navitem" data-page="shorts"><span class="ico">▷</span>Clips</button>
+  </div>
+  <div class="navgroup">
+    <div class="navlabel">TU ESPACIO</div>
+    <button class="navitem" data-page="channel"><span class="ico">◉</span>Mi canal</button>
+    <button class="navitem" data-page="library"><span class="ico">▤</span>Biblioteca</button>
+  </div>
+</aside>
+<main class="main">
+  <section id="view"></section>
+  <footer>LUMA · Watch what moves you. <span style="float:right">Un proyecto independiente en construcción.</span></footer>
+</main>
+</div>
+</div>
+
+<dialog id="dlg">
+  <form id="form">
+    <h2>Subir video</h2>
+    <label class="drop" id="drop"><input type="file" id="file" accept="video/*" hidden><span id="dropTxt">Arrastra un video aquí o haz clic para elegirlo</span></label>
+    <label class="f" for="title">Título</label>
+    <input type="text" id="title" maxlength="100" required>
+    <label class="f" for="cat">Categoría</label>
+    <select id="cat"><option>Música</option><option>Gaming</option><option>Tecnología</option><option>Deporte</option><option>Arte</option></select>
+    <label class="f" for="desc">Descripción (opcional)</label>
+    <textarea id="desc" maxlength="1000"></textarea>
+    <p class="note">El video queda en la biblioteca de este dispositivo. No se publica para otras personas.</p>
+    <div class="btns"><button type="button" class="upload" id="cancel">Cancelar</button><button class="pill" id="save">Guardar video</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s), MAX=500*1024*1024;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=["Todo","Música","Gaming","Tecnología","Deporte","Arte"];
+let db=null,uploads=[],cat="Todo",page="home",url=null,pending=null;
+
+/* almacenamiento (IndexedDB) */
+const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const os=m=>db.transaction("v",m).objectStore("v");
+const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open("luma",1);r.onupgradeneeded=()=>r.result.createObjectStore("v",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const put=v=>db?req(os("readwrite").put(v)):Promise.resolve();
+const remove=id=>db?req(os("readwrite").delete(id)):Promise.resolve();
+
+/* utilidades */
+const fmt=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,"0");return h?`${h}:${String(m).padStart(2,"0")}:${x}`:`${m}:${x}`};
+const ago=t=>{const s=(Date.now()-t)/1000,r=new Intl.RelativeTimeFormat("es",{numeric:"auto"});for(const[u,n]of[["day",86400],["hour",3600],["minute",60]])if(s>=n)return r.format(-Math.floor(s/n),u);return "hace un momento"};
+const size=b=>b>1e9?(b/1e9).toFixed(1)+" GB":(b/1e6).toFixed(0)+" MB";
+const meta=v=>`${v.views} ${v.views===1?"vista":"vistas"} · ${ago(v.date)}`;
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),3500)}
+const go=h=>location.hash===h?route():(location.hash=h);
+const match=v=>`${v.title} ${v.channel} ${v.cat}`.toLowerCase().includes($("#search").value.trim().toLowerCase());
+
+/* vistas */
+const card=v=>`<article class="video" tabindex="0" role="link" data-id="${v.id}" aria-label="${esc(v.title)}"><div class="thumb">${v.thumb?`<img src="${v.thumb}" alt="" loading="lazy">`:'<span style="font-size:38px;color:#fff">▶</span>'}<span class="play">${fmt(v.dur)}</span></div><div class="video-info"><div class="avatar">T</div><div><h3>${esc(v.title)}</h3><p>${esc(v.channel)}</p><p>${meta(v)}</p></div></div></article>`;
+const cta=t=>`<div class="empty">${t}<br><button class="pill" data-act="upload">＋ Subir video</button></div>`;
+const grid=(l,e)=>`<div class="grid">${l.length?l.map(card).join(""):e}</div>`;
+const none='<div class="empty">No encontramos videos con esa búsqueda.</div>';
+const q=()=>$("#search").value.trim();
+
+const views={
+ home(){const l=uploads.filter(v=>(cat==="Todo"||v.cat===cat)&&match(v));
+  return `<div class="hero"><div><div class="eyebrow">TU PRÓXIMO DESCUBRIMIENTO</div><h1>Ideas que<br>te mueven.</h1><p>Un espacio para descubrir algo nuevo cada día.</p></div><button class="upload" data-act="upload">＋ Subir video</button></div>
+  <div class="categories">${CATS.map(c=>`<button class="chip${c===cat?" active":""}" data-cat="${c}">${c}</button>`).join("")}</div>
+  ${grid(l,uploads.length?none:cta("Aún no hay videos. Sube el primero para empezar."))}`},
+ explore(){return `<h1 class="page-title">Explorar</h1><p class="sub">Encuentra tu siguiente obsesión.</p>${grid(uploads.filter(match),uploads.length&&q()?none:cta("Aún no hay videos para explorar."))}`},
+ shorts(){return `<h1 class="page-title">Clips</h1><p class="sub">Momentos cortos, ideas grandes.</p>${grid(uploads.filter(v=>v.dur<=60&&match(v)),cta("Aún no hay clips. Sube un video de menos de 60 segundos."))}`},
+ channel(){return `<h1 class="page-title">Mi canal</h1><p class="sub">Tu espacio creativo empieza aquí.</p><button class="upload" data-act="upload">＋ Subir ${uploads.length?"otro":"mi primer"} video</button><div class="grid" style="margin-top:25px">${uploads.filter(match).map(card).join("")||'<div class="empty">Todavía no has subido videos.</div>'}</div>`},
+ library(){return `<h1 class="page-title">Biblioteca</h1><p class="sub" id="quota">Tus videos en este dispositivo.</p>
+  <h2 class="sec" style="margin-top:0">Me gusta</h2>${grid(uploads.filter(v=>v.liked&&match(v)),'<div class="empty">Los videos que marques con “Me gusta” aparecerán aquí.</div>')}
+  <h2 class="sec">Tus videos</h2>${grid(uploads.filter(match),'<div class="empty">Tu biblioteca está vacía por ahora.</div>')}`},
+ watch(id){const v=uploads.find(x=>x.id===id);
+  if(!v)return `<div class="empty">Este video no existe o fue eliminado.<br><button class="pill" data-act="home">Volver al inicio</button></div>`;
+  url=URL.createObjectURL(v.blob);v.views++;put(v);
+  const more=uploads.filter(x=>x.id!==id).slice(0,6);
+  return `<div class="player"><video src="${url}" controls autoplay playsinline></video></div>
+  <h1 class="wtitle">${esc(v.title)}</h1><p class="sub" style="margin:0">${esc(v.channel)} · ${meta(v)} · ${esc(v.cat)}</p>
+  <div class="row"><button class="upload${v.liked?" on":""}" data-act="like" data-id="${v.id}" aria-pressed="${!!v.liked}">${v.liked?"♥ Te gusta":"♡ Me gusta"}</button><button class="upload danger" data-act="del" data-id="${v.id}">Eliminar</button></div>
+  ${v.desc?`<div class="desc">${esc(v.desc)}</div>`:""}
+  ${more.length?`<h2 class="sec">Más videos</h2>${grid(more,"")}`:""}`}
+};
+function render(){const[,p="home",a]=location.hash.slice(1).split("/");page=views[p]?p:"home";
+  document.querySelectorAll(".navitem").forEach(b=>b.classList.toggle("active",b.dataset.page===page||(page==="watch"&&b.dataset.page==="home")));
+  $("#view").innerHTML=views[page](a);
+  if(page==="library")navigator.storage?.estimate?.().then(e=>{const x=$("#quota");if(x&&e.usage!=null)x.textContent=`Tus videos en este dispositivo · ${size(e.usage)} usados de ${size(e.quota)}.`}).catch(()=>{})}
+function route(){if(url){URL.revokeObjectURL(url);url=null}render();scrollTo(0,0)}
+
+/* subida */
+function probe(f){return new Promise(ok=>{
+  const u=URL.createObjectURL(f),v=document.createElement("video");let done=false;
+  const fin=o=>{if(done)return;done=true;clearTimeout(t);URL.revokeObjectURL(u);ok(o)};
+  const t=setTimeout(()=>fin({dur:isFinite(v.duration)?v.duration:0,thumb:""}),8000);
+  v.muted=true;v.preload="metadata";v.playsInline=true;
+  v.onloadedmetadata=()=>{v.currentTime=Math.min(1,(v.duration||0)/2)};
+  v.onseeked=()=>{try{const c=document.createElement("canvas");c.width=480;c.height=270;const x=c.getContext("2d"),r=Math.max(480/v.videoWidth,270/v.videoHeight),w=v.videoWidth*r,h=v.videoHeight*r;x.drawImage(v,(480-w)/2,(270-h)/2,w,h);fin({dur:v.duration,thumb:c.toDataURL("image/jpeg",.72)})}catch(e){fin({dur:v.duration||0,thumb:""})}};
+  v.onerror=()=>fin({bad:true});v.src=u})}
+function setFile(f){if(!f)return;
+  if(!f.type.startsWith("video/")){toast("Elige un archivo de video (MP4, WebM, MOV...).");return}
+  if(f.size>MAX){toast("Este prototipo acepta videos de hasta 500 MB.");return}
+  pending=f;$("#dropTxt").textContent=`${f.name} · ${size(f.size)}`;
+  if(!$("#title").value)$("#title").value=f.name.replace(/\.[^.]+$/,"").slice(0,100)}
+function openUpload(){pending=null;$("#form").reset();$("#dropTxt").textContent="Arrastra un video aquí o haz clic para elegirlo";$("#save").disabled=false;$("#save").textContent="Guardar video";$("#dlg").showModal()}
+$("#file").onchange=e=>setFile(e.target.files[0]);
+const drop=$("#drop");
+["dragover","dragenter"].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>setFile(e.dataTransfer.files[0]));
+$("#cancel").onclick=()=>$("#dlg").close();
+$("#form").onsubmit=async e=>{e.preventDefault();
+  if(!pending){toast("Elige primero un video.");return}
+  const b=$("#save"),reset=()=>{b.disabled=false;b.textContent="Guardar video"};
+  b.disabled=true;b.textContent="Guardando…";
+  const m=await probe(pending);
+  if(m.bad){toast("No pudimos leer este video. Prueba con un archivo MP4 o WebM.");reset();return}
+  const v={id:"u"+Date.now().toString(36),title:$("#title").value.trim(),cat:$("#cat").value,desc:$("#desc").value.trim(),channel:"Mi canal",blob:pending,thumb:m.thumb,dur:m.dur,date:Date.now(),views:0,liked:false};
+  try{await put(v)}catch(err){toast("No hay espacio suficiente en el navegador para guardar este video.");reset();return}
+  uploads.unshift(v);$("#dlg").close();toast("Video guardado en tu biblioteca.");go("#/channel")};
+
+/* eventos */
+document.body.addEventListener("click",async e=>{
+  const a=e.target.closest("[data-act]");
+  if(a){const act=a.dataset.act;
+    if(act==="upload")openUpload();
+    else if(act==="home")go("#/home");
+    else if(act==="like"){const v=uploads.find(x=>x.id===a.dataset.id);v.liked=!v.liked;put(v);a.classList.toggle("on",v.liked);a.textContent=v.liked?"♥ Te gusta":"♡ Me gusta";a.setAttribute("aria-pressed",v.liked)}
+    else if(act==="del"&&confirm("¿Eliminar este video? No se puede deshacer.")){await remove(a.dataset.id);uploads=uploads.filter(x=>x.id!==a.dataset.id);toast("Video eliminado.");go("#/channel")}
+    return}
+  const c=e.target.closest("[data-cat]");if(c){cat=c.dataset.cat;render();return}
+  const n=e.target.closest(".navitem");if(n){go("#/"+n.dataset.page);return}
+  const v=e.target.closest(".video");if(v)go("#/watch/"+v.dataset.id)});
+document.body.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("video"))go("#/watch/"+e.target.dataset.id)});
+$("#search").addEventListener("input",()=>{if(page==="watch")go("#/home");else render()});
+$("#bell").onclick=()=>toast("Aún no tienes notificaciones.");
+addEventListener("hashchange",route);
+
+(async()=>{
+  try{db=await openDB();uploads=(await req(os("readonly").getAll())).sort((a,b)=>b.date-a.date)}
+  catch(e){db=null;toast("Tu navegador no permite guardar videos: se perderán al cerrar la pestaña.")}
+  try{localStorage.removeItem("lumaVideos")}catch(e){}
+  navigator.storage?.persist?.();
+  route()})();
+</script>
+</body>
+</html>
